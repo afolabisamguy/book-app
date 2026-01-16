@@ -1,0 +1,133 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type Book {
+  id: ID!
+  title: String!
+  author: String!
+  summary: String
+  publishedAt: DateTime!
+  Reviews: Review!
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type Review {
+  """Example field (placeholder)"""
+  id: ID!
+  content: String!
+  rating: Int!
+  user: User!
+  book: Book!
+}
+
+type User {
+  """Example field (placeholder)"""
+  id: ID!
+  username: String!
+  email: String!
+  firstName: String!
+  lastName: String!
+  password: String!
+  bio: String
+
+  """List of reviews by the user"""
+  Reviews: [Review!]!
+}
+
+type PaginatedBooks {
+  books: [Book!]!
+  total: Int!
+  page: Int!
+  limit: Int!
+  totalPages: Int!
+  hasNextPage: Boolean!
+  hasPreviousPage: Boolean!
+}
+
+type PageInfo {
+  startCursor: String
+  endCursor: String
+  hasNextPage: Boolean!
+  hasPreviousPage: Boolean!
+}
+
+type CursorPaginatedBooks {
+  edges: [Book!]!
+  pageInfo: PageInfo!
+  totalCount: Int!
+}
+
+type LoginResponse {
+  accessToken: String!
+  user: User!
+}
+
+type SignUpResponse {
+  accessToken: String!
+  user: User!
+  success: Boolean!
+}
+
+type Query {
+  books(pagination: PaginationInput): PaginatedBooks!
+  booksCursor(pagination: CursorPaginationInput): CursorPaginatedBooks!
+  book(id: String!): Book!
+  review(id: Int!): Review!
+}
+
+input PaginationInput {
+  page: Float! = 1
+  limit: Float! = 10
+}
+
+input CursorPaginationInput {
+  cursor: String
+  limit: Int! = 10
+  sortOrder: String! = "desc"
+}
+
+type Mutation {
+  createBook(createBookInput: CreateBookInput!): Book!
+  removeBook(id: String!): Book!
+  login(loginUserInput: LoginUserInput!): LoginResponse!
+  signUp(createUserInput: CreateUserInput!): SignUpResponse!
+  createReview(createReviewInput: CreateReviewInput!): Review!
+  removeReview(id: Int!): Review!
+}
+
+input CreateBookInput {
+  title: String!
+  author: String!
+  summary: String
+  publishedAt: DateTime!
+}
+
+input LoginUserInput {
+  email: String!
+  password: String!
+}
+
+input CreateUserInput {
+  username: String!
+  email: String!
+  firstName: String!
+  lastName: String!
+  password: String!
+  bio: String
+}
+
+input CreateReviewInput {
+  content: String!
+  rating: Int!
+  userId: String!
+  bookId: String!
+}
+
+type Subscription {
+  bookAdded: Book!
+}
